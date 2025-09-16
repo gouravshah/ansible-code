@@ -1,0 +1,37 @@
+# Ansible Playbook for systems setup
+- name: Setup and configure systems
+  hosts: all
+  become: yes
+
+  vars:
+    timezone: "America/New_York"
+    locale: "en_US.UTF-8"
+    packages:
+      - git
+      - curl
+      - vim
+      - htop
+      - build-essential
+
+  tasks:
+    - name: Update and upgrade apt packages
+      apt:
+        update_cache: yes
+        upgrade: dist
+
+    - name: Install essential packages
+      apt:
+        name: "{{ packages }}"
+        state: present
+
+    - name: Set the timezone
+      timezone:
+        name: "{{ timezone }}"
+
+    - name: Configure locale
+      locale_gen:
+        name: "{{ locale }}"
+        state: present
+
+    - name: Ensure locale is set in environment
+      lineinfile:

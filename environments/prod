@@ -1,0 +1,20 @@
+[local]
+localhost ansible_connection=local
+
+[lb]
+lb ansible_host=localhost ansible_port=2220 ansible_password=codespaces ansible_python_interpreter=/usr/bin/python3
+
+
+[app]
+app1 ansible_host=localhost ansible_port=2221 ansible_password=codespaces
+app2 ansible_host=localhost ansible_port=2222 ansible_password=codespaces
+app3 ansible_port=2223 ansible_host=localhost ansible_password=codespaces
+
+
+[db]
+db ansible_port=2224 ansible_host=localhost ansible_password=codespaces
+
+[prod:children]
+lb
+app
+db

@@ -1,0 +1,52 @@
+---
+  - name: Base configurations for all systems  
+    hosts: 'all:!local'
+    become: true 
+    tasks: 
+      - name: create admin user
+        user: 
+          name: admin
+          state: present
+          uid: 5001
+        tags: user, admin
+
+      - name: remove dojo user 
+        user: 
+          name: dojo 
+          state: absent 
+        tags: user
+
+      - name: install tree
+        package: 
+          name: tree 
+          state: present 
+        tags: package
+
+      - name: install chrony 
+        package: 
+          name: chrony
+          state: present
+        tags: package
+
+      - name: start chrony service
+        service:
+          name: chrony 
+          state: started
+          enabled: true
+
+  - name: App Server Configurations
+    hosts: app
+    become: true
+    tasks:
+      - name: create deploy user
+        user: 
+          name: deploy 
+          state: present 
+          uid: 5003
+ 
+      - name: install git
+        apt:  
+          name: git  
+          state: present
+
+

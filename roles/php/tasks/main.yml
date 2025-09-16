@@ -1,0 +1,33 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for php
+- name: Install PHP packages for Apache (Ubuntu 24.04)
+  ansible.builtin.apt:
+    name:
+      - php
+      - libapache2-mod-php
+      - php-mysql
+    state: present
+    update_cache: true
+  notify: Restart apache service
+
+- name: Ensure web root exists (just in case)
+  ansible.builtin.file:
+    path: /var/www/html
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: "0755"
+
+- name: Deploy phpinfo page
+  ansible.builtin.copy:
+    dest: /var/www/html/info.php
+    owner: www-data
+    group: www-data
+    mode: "0644"
+    content: |
+      <?php
+      phpinfo();
+      ?>
+  notify: Restart apache service
+
